@@ -1,0 +1,137 @@
+.spreadsheet-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.spreadsheet-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-config {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid var(--border-color);
+  background: #111;
+  border-radius: 6px;
+  overflow: visible;
+}
+
+.config-box {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #222;
+  flex: 1;
+}
+
+.config-box:last-child {
+  border-right: none;
+}
+
+.config-label {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #aaa;
+  border-bottom: 1px solid #222;
+}
+
+.config-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 16px;
+  width: 100%;
+  outline: none;
+}
+
+[data-theme="light"] .config-input {
+  color: #000;
+}
+
+.highlight-yellow {
+  background-color: rgba(29, 78, 216, 0.05);
+  color: var(--golden-main);
+}
+
+.config-value {
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 16px;
+  width: 100%;
+}
+
+.table-scroll-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.excel-table {
+  width: max-content;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.excel-table th, .excel-table td {
+  border: 1px solid #333;
+  padding: 0;
+  text-align: center;
+  min-width: 100px;
+  height: 36px;
+}
+
+[data-theme="light"] .excel-table th, [data-theme="light"] .excel-table td {
+  border: 1px solid #e5e7eb;
+}
+
+.excel-table th {
+  background: rgba(29, 78, 216, 0.05);
+  color: var(--golden-main);
+  font-weight: 600;
+  padding: 8px;
+  white-space: nowrap;
+}
+
+.excel-table input,
+.excel-table select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  text-align: center;
+  outline: none;
+  padding: 4px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.excel-table select option {
+  background: var(--bg-tertiary);
+  color: var(--text-main);
+}
+
+.excel-table input:focus,
+.excel-table select:focus {
+  background: rgba(255,255,255,0.05);
+}
+
+.readonly-cell {
+  background: rgba(255,255,255,0.02);
+  color: #aaa;
+}
+
+.text-green { color: #10B981 !important; }
+.text-red { color: #EF4444 !important; }

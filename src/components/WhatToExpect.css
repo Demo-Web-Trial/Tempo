@@ -1,0 +1,63 @@
+.expect-section {
+  padding: 100px 0;
+  border-top: 1px solid var(--border-color);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+}
+
+.expect-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.expect-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.expect-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #fff, transparent);
+  opacity: 0.2;
+}
+
+.expect-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.expect-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.expect-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .expect-card {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,244 @@
+.partners-section {
+  padding: 80px 0;
+  background: transparent;
+}
+
+.partners-section .section-title {
+  text-align: center;
+}
+
+.firm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* === BASE CARD === */
+.firm-card {
+  position: relative;
+  background: rgba(10, 10, 12, 0.9);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              border-color 0.4s ease, 
+              box-shadow 0.4s ease;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: firmSlideIn 0.6s ease forwards;
+  will-change: transform;
+}
+
+.firm-card:nth-child(1) { animation-delay: 0.05s; }
+.firm-card:nth-child(2) { animation-delay: 0.15s; }
+.firm-card:nth-child(3) { animation-delay: 0.25s; }
+.firm-card:nth-child(4) { animation-delay: 0.35s; }
+.firm-card:nth-child(5) { animation-delay: 0.45s; }
+.firm-card:nth-child(6) { animation-delay: 0.55s; }
+
+@keyframes firmSlideIn {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === ANIMATED BACKGROUND LAYER (behind content) === */
+.firm-animated-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.firm-card:hover .firm-animated-bg {
+  opacity: 1;
+}
+
+/* === PER-FIRM ANIMATED BACKGROUNDS === */
+
+/* APEX — Blue wave shimmer */
+.firm-apex .firm-animated-bg {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(59, 130, 246, 0.08), rgba(96, 165, 250, 0.12), rgba(37, 99, 235, 0.06));
+  background-size: 400% 400%;
+  animation: apexWave 4s ease-in-out infinite;
+}
+@keyframes apexWave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* TOPSTEP — Gold shimmer sweep */
+.firm-topstep .firm-animated-bg {
+  background: linear-gradient(135deg, rgba(212, 168, 67, 0.12), rgba(255, 215, 0, 0.06), rgba(212, 168, 67, 0.15), rgba(255, 193, 7, 0.08));
+  background-size: 400% 400%;
+  animation: topstepShimmer 3.5s ease-in-out infinite;
+}
+@keyframes topstepShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* MFF — Gold/Blue pulse */
+.firm-mff .firm-animated-bg {
+  background: radial-gradient(circle at 30% 30%, rgba(212, 168, 67, 0.12), transparent 50%),
+              radial-gradient(circle at 70% 70%, rgba(37, 99, 235, 0.1), transparent 50%);
+  animation: mffPulse 4s ease-in-out infinite;
+}
+@keyframes mffPulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* BULENOX — Navy depth sweep */
+.firm-bulenox .firm-animated-bg {
+  background: linear-gradient(135deg, rgba(27, 58, 92, 0.2), rgba(30, 64, 175, 0.08), rgba(27, 58, 92, 0.15), rgba(59, 130, 246, 0.06));
+  background-size: 400% 400%;
+  animation: bulenoxSweep 5s ease-in-out infinite;
+}
+@keyframes bulenoxSweep {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* TAKEPROFIT — Green/White line scan */
+.firm-takeprofit .firm-animated-bg {
+  background: linear-gradient(90deg, transparent 40%, rgba(16, 185, 129, 0.12) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: takeprofitScan 3s ease-in-out infinite;
+}
+@keyframes takeprofitScan {
+  0% { background-position: -100% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* TRADEIFY — Teal gradient wave */
+.firm-tradeify .firm-animated-bg {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.06), rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.08));
+  background-size: 400% 400%;
+  animation: tradeifyWave 4.5s ease-in-out infinite;
+}
+@keyframes tradeifyWave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === HOVER STATES === */
+.firm-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.firm-apex:hover { border-color: rgba(59, 130, 246, 0.4); box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(59, 130, 246, 0.15); }
+.firm-topstep:hover { border-color: rgba(212, 168, 67, 0.4); box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(212, 168, 67, 0.15); }
+.firm-mff:hover { border-color: rgba(212, 168, 67, 0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(212, 168, 67, 0.12); }
+.firm-bulenox:hover { border-color: rgba(27, 58, 92, 0.5); box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(27, 58, 92, 0.2); }
+.firm-takeprofit:hover { border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(16, 185, 129, 0.15); }
+.firm-tradeify:hover { border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(16, 185, 129, 0.15); }
+
+.firm-card:hover .firm-logo-img {
+  filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+}
+
+/* === CONTENT === */
+.firm-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: center;
+  text-align: center;
+}
+
+.firm-logo-box {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.firm-card:hover .firm-logo-box {
+  transform: scale(1.08);
+}
+
+.firm-logo-img {
+  max-height: 70px;
+  max-width: 200px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.4s ease;
+}
+
+.firm-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.firm-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.firm-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.use-code-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.copy-btn {
+  background: var(--accent-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(29, 78, 216, 0.3);
+  will-change: transform;
+}
+
+.copy-btn:hover {
+  background: #1E40AF;
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(29, 78, 216, 0.5);
+}
+
+@media (max-width: 900px) {
+  .firm-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .firm-grid { grid-template-columns: 1fr; }
+}

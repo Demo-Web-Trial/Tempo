@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-main: 'Inter', sans-serif;
+  
+  --bg-color: #000000;
+  --bg-secondary: #080808;
+  --bg-tertiary: #111111;
+  
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  
+  --accent-color: #ffffff;
+  --hover-primary: #1D4ED8; /* Deep Dark Blue */
+  --hover-secondary: #1E40AF; /* Even Deeper Blue */
+  
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(29, 78, 216, 0.5); /* Dark blue glow border */
+  
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+
+  /* Accent Theme Tokens */
+  --accent-blue: #1D4ED8;
+  --accent-glow: rgba(29, 78, 216, 0.3);
+  /* Keep old names as aliases for backwards compat */
+  --golden-main: #1D4ED8;
+  --golden-glow: rgba(29, 78, 216, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: default;
+}
+
+a, button, [role="button"], input, select, textarea, label {
+  cursor: pointer;
+}
+
+section, .proof-section, .partners-section, .giveaway-section, footer {
+  border-top-style: none !important;
+  border-bottom-style: none !important;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #020208;
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--text-main);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--hover-primary);
+}
+
+ul {
+  list-style: none;
+}
+
+/* Core Utility Classes */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === PERFECT UI/UX GLOBALS === */
+
+/* Page Mount Transitions */
+.page-transition {
+  animation: pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@keyframes pageEnter {
+  0% { opacity: 0; transform: translateY(25px) scale(0.98); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* Hover Float Utility */
+.hover-float {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease, border-color 0.5s ease;
+  will-change: transform, box-shadow;
+}
+
+.hover-float:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.8), 0 0 40px var(--accent-glow);
+  border-color: rgba(29, 78, 216, 0.4);
+  z-index: 10;
+}
+
+/* Preset Pill Buttons for Calculators */
+.preset-pill-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.preset-pill {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-pill:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.preset-pill.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(var(--primary-glow), 0.4);
+}
+
+/* === ACCENT THEME MODIFIERS === */
+.golden-text {
+  color: var(--accent-blue) !important;
+  text-shadow: 0 0 15px var(--accent-glow);
+  font-weight: 800 !important;
+  letter-spacing: 0.05em;
+}
+
+.golden-btn {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%) !important;
+  color: #000 !important;
+  box-shadow: 0 0 20px var(--accent-glow) !important;
+  border: none !important;
+  font-weight: bold !important;
+}
+
+.golden-btn:hover {
+  box-shadow: 0 0 30px rgba(29, 78, 216, 0.7) !important;
+  transform: translateY(-4px) scale(1.05) !important;
+}
+
+.glow-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.glow-box:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 25px rgba(29, 78, 216, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #000000;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-block;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary:active {
+  background: #2563EB;
+  color: #000000;
+  box-shadow: 0 0 30px rgba(29, 78, 216, 0.6);
+  transform: translateY(0px) scale(0.98);
+}
+
+.btn-primary:hover {
+  background: var(--hover-primary);
+  color: #000000;
+  box-shadow: 0 0 25px rgba(29, 78, 216, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--hover-secondary);
+  color: var(--hover-secondary);
+  box-shadow: 0 0 20px rgba(29, 78, 216, 0.15);
+}
+
+.glass {
+  background: rgba(8, 8, 8, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Base Form Elements */
+input, select, textarea {
+  font-family: var(--font-main);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--hover-primary) !important;
+  box-shadow: 0 0 10px rgba(29, 78, 216, 0.2);
+}
